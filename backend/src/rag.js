@@ -109,7 +109,7 @@ export async function initRAG() {
   console.log("RAG initialized with", documents.length, "chunks");
 }
 
-export async function searchDocs(query, topK = 3) {
+export async function searchDocs(query, topK = 2) {
 
   const queryVector = await embed(query);
 

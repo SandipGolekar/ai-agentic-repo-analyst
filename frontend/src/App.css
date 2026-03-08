@@ -156,7 +156,7 @@ body {
 
 .message-bubble.user {
   background-color: var(--user-message-bg);
-  color: white;
+  color: black;
   align-self: flex-end;
 }
 

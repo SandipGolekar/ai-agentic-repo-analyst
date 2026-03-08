@@ -3,6 +3,7 @@ import fs from "fs";
 import path from "path";
 
 export const tools = {
+
   async search_tool(input) {
     return await searchDocs(input);
   },
@@ -10,26 +11,38 @@ export const tools = {
   async list_files(input) {
     const repoRoot = path.resolve("../");
     const results = [];
+
     function walk(dir) {
       const entries = fs.readdirSync(dir, { withFileTypes: true });
+
       for (const e of entries) {
         const full = path.join(dir, e.name);
-        if (e.isDirectory()) {
-          walk(full);
-        } else if (full.includes(input)) {
+
+        if (e.isDirectory()) walk(full);
+
+        else if (full.includes(input)) {
           results.push(path.relative(repoRoot, full));
         }
       }
     }
+
     walk(repoRoot);
+
     return results.join("\n") || "(no matches)";
   },
+
+  async read_file(input) {
+    return fs.readFileSync(input, "utf8").substring(0, 600);
+  }
+
 };
 
 export async function callTool(name, input) {
-  const fn = tools[name];
-  if (!fn) {
-    throw new Error(`Unknown tool: ${name}`);
+  const tool = tools[name];
+
+  if (!tool) {
+    throw new Error(`Tool ${name} not found`);
   }
-  return await fn(input);
+
+  return await tool(input);
 }
