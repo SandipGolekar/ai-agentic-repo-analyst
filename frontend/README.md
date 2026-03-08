@@ -41,7 +41,7 @@ Reflection --> Improved[Improved Answer]
 
 Improved --> Evaluation[Evaluation Engine]
 
-Evaluation --> Score[Quality Scores<br/>Accuracy | Relevance | Clarity]
+Evaluation --> Score[Quality Scores<br/>Accuracy, Relevance, Clarity]
 
 Score --> Response[Final Response]
 
@@ -165,6 +165,7 @@ Ask questions about the repository.
 │   │   └── tools.js      # Utility functions
 │   ├── data/
 │   │   └── docs.txt      # Repository documentation
+│   │   └ architecture.mmd # System Architecture      
 │   └── package.json
 ├── frontend/
 │   ├── src/
