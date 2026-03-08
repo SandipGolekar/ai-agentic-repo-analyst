@@ -1,40 +1,38 @@
 flowchart TD
 
-User[User Question]
-
-User --> API[Node.js Backend API]
+User[User Question] --> API[Node.js Backend API]
 
 API --> Agent[Agent Orchestrator]
 
-Agent --> RAG[RAG Retrieval System]
+Agent --> LLM[LLM Reasoning - Gemma via LM Studio]
 
-RAG --> Embed[Local Embeddings<br/>Transformers.js]
+LLM --> ToolDecision{Need Tool?}
 
-Embed --> Vector[Vector Search<br/>Repository Docs]
+ToolDecision -->|Yes| Tools[Tool Framework]
+ToolDecision -->|No| Draft[Draft Answer]
 
+Tools --> SearchDocs[search_docs Tool]
+Tools --> ListFiles[list_files Tool]
+Tools --> ReadFile[read_file Tool]
+
+SearchDocs --> RAG[RAG Retrieval System]
+RAG --> Vector[Vector Search]
 Vector --> Context[Relevant Context]
 
-Context --> LLM[Local LLM via LM Studio<br/>Gemma Model]
+ListFiles --> ToolResult[Tool Result]
+ReadFile --> ToolResult
+Context --> ToolResult
 
-LLM --> Draft[Initial Answer]
+ToolResult --> Agent
 
-Draft --> Reflection[Reflection Engine]
+Agent --> Reflection[Reflection Engine]
 
 Reflection --> Improved[Improved Answer]
 
 Improved --> Evaluation[Evaluation Engine]
 
-Evaluation --> Score[Quality Scores<br/>Accuracy, Relevance, Clarity]
+Evaluation --> Score[Accuracy, Relevance, Clarity]
 
 Score --> Response[Final Response]
 
 Response --> Frontend[React Chat UI]
-
-Agent --> Tools[Tool Framework]
-
-Tools --> ListFiles[list_files Tool]
-
-Tools --> SearchDocs[search_docs Tool]
-
-ListFiles --> Agent
-SearchDocs --> Agent
