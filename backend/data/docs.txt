@@ -1,0 +1,13 @@
+Authentication System
+
+The application uses JWT authentication.
+
+Flow:
+1. User logs in
+2. Credentials validated
+3. JWT token generated
+4. Token sent in Authorization header
+
+Architecture
+
+The backend uses Express.js with a controller-service pattern.
