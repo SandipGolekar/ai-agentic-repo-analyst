@@ -12,7 +12,50 @@ An intelligent repository analysis tool that uses AI agents to provide insights 
 - **Document Processing**: Analyzes repository documentation and provides contextual answers
 - **Detailed Metrics**: Responses now include accuracy/relevance/clarity scores along with overall rating
 
-## Architecture
+## System Architecture
+
+```mermaid
+flowchart TD
+
+User[User Question]
+
+User --> API[Node.js Backend API]
+
+API --> Agent[Agent Orchestrator]
+
+Agent --> RAG[RAG Retrieval System]
+
+RAG --> Embed[Local Embeddings<br/>Transformers.js]
+
+Embed --> Vector[Vector Search<br/>Repository Docs]
+
+Vector --> Context[Relevant Context]
+
+Context --> LLM[Local LLM via LM Studio<br/>Gemma Model]
+
+LLM --> Draft[Initial Answer]
+
+Draft --> Reflection[Reflection Engine]
+
+Reflection --> Improved[Improved Answer]
+
+Improved --> Evaluation[Evaluation Engine]
+
+Evaluation --> Score[Quality Scores<br/>Accuracy | Relevance | Clarity]
+
+Score --> Response[Final Response]
+
+Response --> Frontend[React Chat UI]
+
+Agent --> Tools[Tool Framework]
+
+Tools --> ListFiles[list_files Tool]
+
+Tools --> SearchDocs[search_docs Tool]
+
+ListFiles --> Agent
+SearchDocs --> Agent
+```
 
 ### Backend
 - **Express.js** server with CORS support
